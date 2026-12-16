@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts', ({ data }) => data.category === 'news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Новости">
+  <h1>Новости</h1>
+  {posts.map(post => (
+    <div class="post-card">
+      <span class="date">{post.data.date.toLocaleDateString('ru-RU')}</span>
+   <h2><a href={`/posts/${post.id}`}>{post.data.title}</a></h2>
+      <p class="excerpt">{post.data.excerpt}</p>
+    </div>
+  ))}
+</Base>

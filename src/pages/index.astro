@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const news = (await getCollection('posts', ({ data }) => data.category === 'news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+
+const articles = (await getCollection('posts', ({ data }) => data.category === 'articles'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+---
+<Base title="Главная">
+  <h1>INITIATORS</h1>
+  <p style="font-size: 18px; color: #444;">Независимое медиа об образовании в Челябинске и области.</p>
+
+  <h2>Последние новости</h2>
+  {news.map(post => (
+    <div class="post-card">
+      <span class="date">{post.data.date.toLocaleDateString('ru-RU')}</span>
+      <h2><a href={`/posts/${post.id}`}>{post.data.title}</a></h2>
+      <p class="excerpt">{post.data.excerpt}</p>
+    </div>
+  ))}
+
+  <h2>Статьи</h2>
+  {articles.map(post => (
+    <div class="post-card">
+      <span class="date">{post.data.date.toLocaleDateString('ru-RU')}</span>
+      <h2><a href={`/posts/${post.id}`}>{post.data.title}</a></h2>
+      <p class="excerpt">{post.data.excerpt}</p>
+    </div>
+  ))}
+</Base>

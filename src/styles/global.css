@@ -1,0 +1,130 @@
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --dark-blue: #1a2a4a;
+  --gray: #f5f5f5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header {
+  border-bottom: 2px solid var(--black);
+  padding: 20px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--black);
+}
+
+.logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+.logo:hover .logo-img { transform: scale(1.05); }
+
+.logo-text {
+  font-family: 'Arial Black', Impact, sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.logo-city {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: var(--dark-blue);
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+nav a {
+  color: var(--black);
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 15px;
+  text-transform: lowercase;
+}
+nav a:hover { color: var(--dark-blue); text-decoration: underline; }
+
+h1 {
+  font-size: 42px;
+  margin: 40px 0 20px;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 30px 0 15px;
+  color: var(--dark-blue);
+}
+
+.post-card {
+  border-bottom: 1px solid #ddd;
+  padding: 24px 0;
+}
+.post-card a { color: var(--black); text-decoration: none; }
+.post-card a:hover { color: var(--dark-blue); }
+.post-card h2 { margin: 0 0 8px; font-size: 24px; color: var(--black); }
+.post-card .date {
+  font-size: 13px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.post-card .excerpt { margin-top: 8px; color: #333; }
+
+article img, article video, article iframe {
+  max-width: 100%;
+  height: auto;
+  margin: 20px 0;
+  display: block;
+}
+
+.site-footer {
+  border-top: 1px solid #ddd;
+  margin-top: 60px;
+  padding: 30px 0;
+  font-size: 14px;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 30px; }
+  nav a { margin-left: 0; margin-right: 16px; display: inline-block; }
+  .logo-img { width: 36px; height: 36px; }
+  .logo-text { font-size: 16px; }
+  .logo-city { font-size: 10px; }
+}
